@@ -44,7 +44,7 @@ export const SecaoSobre: React.FC<PropriedadesSecaoSobre> = ({
               <img
                 src={imagemConsultorio}
                 alt="Consultório Acolhedor da Clínica Aquarela no Méier"
-                className="w-full h-[440px] sm:h-[480px] object-cover object-center"
+                className="w-full h-[420px] sm:h-[460px] object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/20 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
@@ -74,6 +74,22 @@ export const SecaoSobre: React.FC<PropriedadesSecaoSobre> = ({
                 padronizadas e validadas pelo Conselho Federal de Psicologia,
                 assegurando confiabilidade médica e jurídica.
               </p>
+            </div>
+
+            <div className="pt-1">
+              <Botao
+                variante="primario"
+                tamanho="grande"
+                onClick={aoAbrirWhatsapp}
+                className="w-full justify-center shadow-md shadow-primary/20"
+              >
+                <span className="flex items-center justify-center gap-2">
+                  Conhecer o Espaço e Agendar Consulta
+                  <span className="material-symbols-outlined text-base">
+                    arrow_forward
+                  </span>
+                </span>
+              </Botao>
             </div>
           </motion.div>
 
@@ -138,7 +154,7 @@ export const SecaoSobre: React.FC<PropriedadesSecaoSobre> = ({
             </div>
 
             <div className="pt-2">
-              <div className="w-full h-56 rounded-2xl overflow-hidden shadow-md relative border border-primary/10 bg-surface-container-low">
+              <div className="w-full h-64 rounded-2xl overflow-hidden shadow-md relative border border-primary/10 bg-surface-container-low">
                 <iframe
                   title="Localização da Clínica Aquarela no Méier"
                   src="https://maps.google.com/maps?q=Clinica+Aquarela+Meier+Rio+de+Janeiro&hl=pt-BR&z=16&output=embed"
@@ -165,21 +181,6 @@ export const SecaoSobre: React.FC<PropriedadesSecaoSobre> = ({
                   </a>
                 </div>
               </div>
-            </div>
-
-            <div className="pt-2">
-              <Botao
-                variante="primario"
-                tamanho="grande"
-                onClick={aoAbrirWhatsapp}
-              >
-                <span className="flex items-center gap-2">
-                  Conhecer o Espaço e Agendar Consulta
-                  <span className="material-symbols-outlined text-base">
-                    arrow_forward
-                  </span>
-                </span>
-              </Botao>
             </div>
           </motion.div>
         </div>
