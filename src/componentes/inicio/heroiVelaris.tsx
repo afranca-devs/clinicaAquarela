@@ -70,7 +70,7 @@ export const HeroiVelaris: React.FC<PropriedadesHeroiVelaris> = ({
                 tamanho="grande"
                 onClick={aoClicarAgendamento}
               >
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-2 text-white">
                   {conteudo.botaoAgendamentoHeroi}
                   <span className="material-symbols-outlined text-sm">arrow_forward</span>
                 </span>
@@ -116,16 +116,16 @@ export const HeroiVelaris: React.FC<PropriedadesHeroiVelaris> = ({
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ type: 'spring', stiffness: 300, damping: 25, delay: 0.15 }}
-            className="lg:col-span-5 relative"
+            className="lg:col-span-5 relative space-y-4"
           >
             <div className="relative mx-auto max-w-md lg:max-w-none">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
                 <img
                   src={conteudo.imagemHeroi}
                   alt="Consultório Clínica Aquarela no Méier"
-                  className="w-full h-[420px] sm:h-[480px] object-cover"
+                  className="w-full h-[400px] sm:h-[440px] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <span className="text-xs uppercase tracking-widest font-semibold text-emerald-200 block">
                     Ambiente Terapêutico
@@ -135,27 +135,25 @@ export const HeroiVelaris: React.FC<PropriedadesHeroiVelaris> = ({
                   </span>
                 </div>
               </div>
+            </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.35, type: 'spring' }}
-                className="absolute -bottom-6 -right-4 sm:-right-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-primary/10 max-w-[240px]"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
-                    <span className="material-symbols-outlined text-xl">verified</span>
-                  </div>
-                  <div>
-                    <span className="font-sans text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block">
-                      Validação SATEPSI
-                    </span>
-                    <span className="font-serif text-xs font-bold text-primary">
-                      Testes Oficiais do CFP
-                    </span>
-                  </div>
+            <div className="bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-md border border-primary/10 flex items-center justify-between gap-4 max-w-md mx-auto lg:max-w-none">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
+                  <span className="material-symbols-outlined text-xl">verified</span>
                 </div>
-              </motion.div>
+                <div>
+                  <span className="font-sans text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block">
+                    Validação SATEPSI
+                  </span>
+                  <span className="font-serif text-xs sm:text-sm font-bold text-primary">
+                    Baterias Oficiais do CFP
+                  </span>
+                </div>
+              </div>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary">
+                CRP-05 Ativo
+              </span>
             </div>
           </motion.div>
         </div>

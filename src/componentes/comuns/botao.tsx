@@ -30,21 +30,21 @@ export const Botao = React.forwardRef<HTMLButtonElement, PropriedadesBotao>(
   ) => {
     const estilosVariantes: Record<VarianteBotao, string> = {
       primario:
-        'bg-primary text-white font-semibold hover:bg-primary-container shadow-[0_4px_16px_rgba(27,67,62,0.12)] hover:shadow-[0_6px_20px_rgba(27,67,62,0.2)] border border-transparent',
+        'bg-primary !text-white font-semibold hover:bg-primary-container shadow-md border border-transparent',
       secundario:
-        'bg-white/90 text-primary font-semibold hover:bg-surface-container-low border border-primary/15 hover:border-surface-tint',
+        'bg-white !text-slate-900 font-bold hover:bg-slate-100 shadow-xl border border-slate-200',
       ouro:
-        'bg-secondary-fixed text-emerald-950 font-bold hover:bg-white hover:text-emerald-950 shadow-xl border border-secondary-fixed/50',
+        'bg-secondary !text-white font-bold hover:bg-secondary/90 shadow-md border border-secondary/50',
       contorno:
-        'bg-transparent text-primary font-semibold hover:bg-primary/5 border border-primary/20',
+        'bg-transparent !text-primary font-bold hover:bg-primary/5 border-2 border-primary',
       fantasma:
-        'bg-transparent text-neutral-800 font-semibold hover:text-primary hover:bg-primary/5 border border-transparent',
+        'bg-transparent !text-primary font-semibold hover:bg-primary/5 border border-transparent',
     }
 
     const estilosTamanhos: Record<TamanhoBotao, string> = {
-      pequeno: 'px-3.5 py-1.5 text-label-sm font-semibold rounded-full',
-      medio: 'px-5 py-2.5 text-label-md font-semibold rounded-full',
-      grande: 'px-7 py-3.5 text-title-md font-semibold rounded-full',
+      pequeno: 'px-4 py-2 text-xs font-semibold rounded-full',
+      medio: 'px-5 py-2.5 text-sm font-semibold rounded-full',
+      grande: 'px-7 py-3.5 text-base font-semibold rounded-full',
     }
 
     const conteudo = filhos ?? children
