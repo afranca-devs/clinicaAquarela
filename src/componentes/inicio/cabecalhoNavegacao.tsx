@@ -6,6 +6,7 @@ import { Botao } from '@/componentes/comuns/botao'
 export interface PropriedadesCabecalhoNavegacao {
   aoClicarInicio: () => void
   aoClicarServicos: () => void
+  aoClicarEstrutura: () => void
   aoClicarDepoimentos: () => void
   aoClicarDuvidas: () => void
   aoClicarWhatsapp: () => void
@@ -14,6 +15,7 @@ export interface PropriedadesCabecalhoNavegacao {
 export const CabecalhoNavegacao: React.FC<PropriedadesCabecalhoNavegacao> = ({
   aoClicarInicio,
   aoClicarServicos,
+  aoClicarEstrutura,
   aoClicarDepoimentos,
   aoClicarDuvidas,
   aoClicarWhatsapp,
@@ -46,6 +48,12 @@ export const CabecalhoNavegacao: React.FC<PropriedadesCabecalhoNavegacao> = ({
             className="text-sm font-medium text-neutral-600 hover:text-primary transition-colors cursor-pointer"
           >
             Especialidades
+          </button>
+          <button
+            onClick={aoClicarEstrutura}
+            className="text-sm font-medium text-neutral-600 hover:text-primary transition-colors cursor-pointer"
+          >
+            Estrutura
           </button>
           <button
             onClick={aoClicarDepoimentos}

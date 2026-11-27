@@ -1,21 +1,23 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Emblema } from '@/componentes/comuns/emblema'
+import { Botao } from '@/componentes/comuns/botao'
 
 export interface PropriedadesSecaoSobre {
   conteudo: {
     nomeEmpresa: string
+    subtituloEmpresa: string
     registroProfissional: string
     enderecoCompleto: string
     linkMapa: string
-    imagemSobre?: string
-    edificio?: string
+    imagemSecundaria?: string
   }
   aoAbrirWhatsapp: () => void
 }
 
 export const SecaoSobre: React.FC<PropriedadesSecaoSobre> = ({
   conteudo,
+  aoAbrirWhatsapp,
 }) => {
   const animacaoEntradaSuave = {
     initial: { opacity: 0, y: 28 },
@@ -24,29 +26,36 @@ export const SecaoSobre: React.FC<PropriedadesSecaoSobre> = ({
     transition: { type: 'spring', stiffness: 350, damping: 25 },
   }
 
-  const imagemExibicao = conteudo.imagemSobre || '/assets/doutoraJessica.png'
+  const imagemConsultorio =
+    conteudo.imagemSecundaria || '/assets/consultorioAcolhedor.jpg'
 
   return (
-    <section className="w-full bg-surface-container-low py-20 lg:py-28 border-t border-primary/5">
+    <section
+      id="secao-estrutura"
+      className="w-full bg-surface-container-low py-20 lg:py-28 border-t border-primary/5"
+    >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <motion.div {...animacaoEntradaSuave} className="lg:col-span-5 flex flex-col gap-4">
+          <motion.div
+            {...animacaoEntradaSuave}
+            className="lg:col-span-5 flex flex-col gap-4"
+          >
             <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-surface-container-highest border border-primary/10">
               <img
-                src={imagemExibicao}
-                alt={conteudo.nomeEmpresa}
-                className="w-full h-[460px] sm:h-[480px] object-cover object-[center_15%]"
+                src={imagemConsultorio}
+                alt="Consultório Acolhedor da Clínica Aquarela no Méier"
+                className="w-full h-[440px] sm:h-[480px] object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/20 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <span className="font-sans text-[11px] uppercase tracking-widest text-secondary-fixed font-bold">
-                  Responsável Técnico
+                  Espaço Terapêutico & Diagnóstico
                 </span>
                 <h3 className="font-serif text-2xl font-bold text-white mt-1">
                   {conteudo.nomeEmpresa}
                 </h3>
                 <p className="font-sans text-xs text-on-primary-container">
-                  Dedicação & Excelência Técnica • {conteudo.registroProfissional}
+                  Ambiente Acolhedor no Méier • {conteudo.registroProfissional}
                 </p>
               </div>
             </div>
@@ -57,59 +66,72 @@ export const SecaoSobre: React.FC<PropriedadesSecaoSobre> = ({
                   verified
                 </span>
                 <span className="font-serif text-base font-bold text-primary">
-                  Formação & Reconhecimento
+                  Instrumentos SATEPSI & Rigor Ético
                 </span>
               </div>
               <p className="font-sans text-xs text-neutral-600 leading-relaxed">
-                Atualização contínua com os mais modernos protocolos e tecnologias do setor, garantindo segurança e tranquilidade.
+                Todas as baterias de testagem neuropsicológica e psicológica são
+                padronizadas e validadas pelo Conselho Federal de Psicologia,
+                assegurando confiabilidade médica e jurídica.
               </p>
             </div>
           </motion.div>
 
-          <motion.div {...animacaoEntradaSuave} className="lg:col-span-7 space-y-6 lg:pl-6">
+          <motion.div
+            {...animacaoEntradaSuave}
+            className="lg:col-span-7 space-y-6 lg:pl-6"
+          >
             <div>
               <Emblema variante="padrao">
-                Nossa Filosofia
+                Estrutura & Metodologia Clínica
               </Emblema>
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl text-primary font-bold tracking-tight">
-              Atendimento exclusivo com foco em cada detalhe
+              Um ambiente humanizado para escuta atenta e diagnósticos precisos
             </h2>
 
             <p className="font-sans text-base text-neutral-700 leading-relaxed italic">
-              "Acreditamos que a verdadeira excelência está na escuta atenta e no cuidado personalizado para oferecer a melhor experiência a cada cliente."
+              "Acreditamos que toda avaliação neuropsicológica e psicoterapia
+              exige um espaço seguro, silencioso e acolhedor, onde cada paciente
+              seja compreendido com profundidade e respeito à sua história."
             </p>
 
             <p className="font-sans text-sm text-neutral-600 leading-relaxed">
-              Nosso espaço foi planejado para oferecer total conforto, pontualidade e tranquilidade. Cada etapa é realizada com transparência, materiais de primeira linha e respeito ao seu tempo.
+              Localizado estrategicamente no Méier, nosso consultório foi
+              estruturado para afastar a frieza de ambientes hospitalares. Aqui,
+              oferecemos conforto térmico, isolamento acústico adequado para
+              testes de atenção e memória, além de atendimento com pontualidade
+              rigorosa.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-2xl bg-surface-container-lowest shadow-sm border border-primary/10 flex items-start gap-3">
                 <span className="material-symbols-outlined text-secondary text-2xl">
-                  timer
+                  psychology
                 </span>
                 <div>
                   <h5 className="font-serif text-sm font-bold text-primary">
-                    Pontualidade & Atenção
+                    Conforto Sensorial e Foco
                   </h5>
                   <p className="font-sans text-xs text-neutral-600 mt-0.5">
-                    Horários reservados exclusivamente para atender você sem pressa.
+                    Ambiente silencioso, ideal para crianças, adolescentes e
+                    adultos em avaliação.
                   </p>
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-surface-container-lowest shadow-sm border border-primary/10 flex items-start gap-3">
                 <span className="material-symbols-outlined text-secondary text-2xl">
-                  location_on
+                  lock
                 </span>
                 <div>
                   <h5 className="font-serif text-sm font-bold text-primary">
-                    Localização Privilegiada
+                    Sigilo & Ética Profissional
                   </h5>
                   <p className="font-sans text-xs text-neutral-600 mt-0.5">
-                    Fácil acesso, segurança e conveniência para você e sua família.
+                    Privacidade absoluta em prontuários, entrevistas clínicas e
+                    emissão de laudos.
                   </p>
                 </div>
               </div>
@@ -118,8 +140,8 @@ export const SecaoSobre: React.FC<PropriedadesSecaoSobre> = ({
             <div className="pt-2">
               <div className="w-full h-56 rounded-2xl overflow-hidden shadow-md relative border border-primary/10 bg-surface-container-low">
                 <iframe
-                  title="Localização no Google Maps"
-                  src="https://maps.google.com/maps?q=-22.903529,-43.2825944&hl=pt-BR&z=17&output=embed"
+                  title="Localização da Clínica Aquarela no Méier"
+                  src="https://maps.google.com/maps?q=Clinica+Aquarela+Meier+Rio+de+Janeiro&hl=pt-BR&z=16&output=embed"
                   className="w-full h-[calc(100%+68px)] -mt-16 border-0 pointer-events-auto"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -143,6 +165,21 @@ export const SecaoSobre: React.FC<PropriedadesSecaoSobre> = ({
                   </a>
                 </div>
               </div>
+            </div>
+
+            <div className="pt-2">
+              <Botao
+                variante="primario"
+                tamanho="grande"
+                onClick={aoAbrirWhatsapp}
+              >
+                <span className="flex items-center gap-2">
+                  Conhecer o Espaço e Agendar Consulta
+                  <span className="material-symbols-outlined text-base">
+                    arrow_forward
+                  </span>
+                </span>
+              </Botao>
             </div>
           </motion.div>
         </div>

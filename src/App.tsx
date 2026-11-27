@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { CabecalhoNavegacao } from '@/componentes/inicio/cabecalhoNavegacao'
 import { HeroiVelaris } from '@/componentes/inicio/heroiVelaris'
 import { SecaoBentoServicos, ItemServicoBento } from '@/componentes/servicos/secaoBentoServicos'
+import { SecaoSobre } from '@/componentes/sobre/secaoSobre'
 import { SecaoDepoimentosExpansiveis } from '@/componentes/depoimentos/secaoDepoimentosExpansiveis'
 import { SecaoFaqAcordeon } from '@/componentes/duvidas/secaoFaqAcordeon'
 import { Rodape } from '@/componentes/rodape/rodape'
@@ -69,6 +70,7 @@ export const App: React.FC = () => {
       <CabecalhoNavegacao
         aoClicarInicio={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aoClicarServicos={() => rolarPara('secao-servicos')}
+        aoClicarEstrutura={() => rolarPara('secao-estrutura')}
         aoClicarDepoimentos={() => rolarPara('secao-depoimentos')}
         aoClicarDuvidas={() => rolarPara('secao-duvidas')}
         aoClicarWhatsapp={() => abrirWhatsapp()}
@@ -84,6 +86,11 @@ export const App: React.FC = () => {
         <SecaoBentoServicos
           servicos={servicosBento}
           aoSolicitarAgendamento={tratarAgendamentoServico}
+        />
+
+        <SecaoSobre
+          conteudo={conteudoClinicaAquarela}
+          aoAbrirWhatsapp={() => abrirWhatsapp()}
         />
 
         <SecaoDepoimentosExpansiveis depoimentos={depoimentosExpansiveis} />
