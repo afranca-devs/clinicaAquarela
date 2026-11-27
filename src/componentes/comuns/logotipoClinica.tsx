@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { unificarClasses } from '@/utils/utilitarios'
 
 export interface PropriedadesLogotipoClinica {
@@ -6,7 +6,6 @@ export interface PropriedadesLogotipoClinica {
   variante?: 'escuro' | 'claro'
   tamanho?: 'cabecalho' | 'rodape'
   classeNome?: string
-  caminhoLogo?: string
   nomeEmpresa?: string
   subtituloEmpresa?: string
 }
@@ -16,56 +15,53 @@ export const LogotipoClinica: React.FC<PropriedadesLogotipoClinica> = ({
   variante = 'escuro',
   tamanho = 'cabecalho',
   classeNome,
-  caminhoLogo = '/assets/logoClinica.png',
-  nomeEmpresa = 'Dra. Jéssica Morais',
-  subtituloEmpresa = 'Odontologia Estética',
+  nomeEmpresa = 'Clínica Aquarela',
+  subtituloEmpresa = 'Psicologia & Neuropsicologia',
 }) => {
-  const [erroNaImagem, setErroNaImagem] = useState(false)
-
-  const classesTamanho =
-    tamanho === 'cabecalho'
-      ? 'h-12 sm:h-14 md:h-16 w-auto max-h-[64px]'
-      : 'h-10 sm:h-12 w-auto'
-
   const corTextoPrincipal = variante === 'claro' ? 'text-white' : 'text-primary'
-  const corSubtitulo = variante === 'claro' ? 'text-secondary-fixed' : 'text-secondary'
+  const corSubtitulo = variante === 'claro' ? 'text-emerald-200' : 'text-neutral-500'
+  const tamanhoIcone = tamanho === 'cabecalho' ? 'w-10 h-10 text-xl' : 'w-9 h-9 text-lg'
+  const tamanhoTitulo = tamanho === 'cabecalho' ? 'text-lg sm:text-xl' : 'text-base sm:text-lg'
 
   return (
     <div
       onClick={aoClicar}
       className={unificarClasses(
-        'inline-flex items-center select-none',
+        'inline-flex items-center gap-3 select-none group',
         aoClicar ? 'cursor-pointer' : '',
         classeNome
       )}
     >
-      {!erroNaImagem ? (
-        <img
-          src={caminhoLogo}
-          alt={nomeEmpresa}
-          onError={() => setErroNaImagem(true)}
-          className={unificarClasses('object-contain', classesTamanho)}
-        />
-      ) : (
-        <div className="flex flex-col">
-          <span
-            className={unificarClasses(
-              'font-serif font-bold text-lg sm:text-xl tracking-tight',
-              corTextoPrincipal
-            )}
-          >
-            {nomeEmpresa}
-          </span>
-          <span
-            className={unificarClasses(
-              'font-sans text-[10px] tracking-widest uppercase font-semibold',
-              corSubtitulo
-            )}
-          >
-            {subtituloEmpresa}
-          </span>
-        </div>
-      )}
+      <div
+        className={unificarClasses(
+          'rounded-xl flex items-center justify-center border transition-transform duration-300 group-hover:scale-105',
+          tamanhoIcone,
+          variante === 'claro'
+            ? 'bg-white/10 border-white/20 text-white'
+            : 'bg-primary/10 border-primary/20 text-primary'
+        )}
+      >
+        <span className="material-symbols-outlined text-inherit">psychology</span>
+      </div>
+      <div className="flex flex-col">
+        <span
+          className={unificarClasses(
+            'font-serif font-bold tracking-tight leading-tight',
+            tamanhoTitulo,
+            corTextoPrincipal
+          )}
+        >
+          {nomeEmpresa}
+        </span>
+        <span
+          className={unificarClasses(
+            'font-sans text-[10px] tracking-widest uppercase font-semibold',
+            corSubtitulo
+          )}
+        >
+          {subtituloEmpresa}
+        </span>
+      </div>
     </div>
   )
 }
